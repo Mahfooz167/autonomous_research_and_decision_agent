@@ -558,4 +558,4 @@ Supports:
 - **GitHub:** [Mahfooz167](https://github.com/Mahfooz167)
 - **LinkedIn:** [Md Mahfooz Alam Ansari](https://www.linkedin.com/in/mdmahfoozalamansari/)
 - **Hugging Face:** [Mahfooz167](https://huggingface.co/Mahfooz167)
-- **Email:** your_email@example.com
+- **Email:** ansarimahfooz167@gmail.com
