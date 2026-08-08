@@ -113,8 +113,8 @@ https://github.com/user-attachments/assets/df8404c6-7423-4a49-864a-bd4d59885c1b
 
 ```bash
 # Clone the repository
-git clone https://github.com/tarun7r/deep-research-agent.git
-cd deep-research-agent
+git clone https://github.com/Mahfooz167/autonomous_research_and_decision_agent.git
+cd autonomous_research_and_decision_agent
 
 # Create virtual environment
 python -m venv .venv
@@ -555,7 +555,7 @@ Supports:
 
 ## Contact
 
-- **GitHub**: [tarun7r](https://github.com/tarun7r)
-- **LinkedIn**: [Tarun Sai Goddu](https://www.linkedin.com/in/tarunsaigoddu/)
-- **Hugging Face**: [tarun7r](https://huggingface.co/tarun7r)
-- **Email**: tarunsaiaa@gmail.com
+- **GitHub:** [Mahfooz167](https://github.com/Mahfooz167)
+- **LinkedIn:** [Md Mahfooz Alam Ansari](https://www.linkedin.com/in/mdmahfoozalamansari/)
+- **Hugging Face:** [Mahfooz167](https://huggingface.co/Mahfooz167)
+- **Email:** your_email@example.com
