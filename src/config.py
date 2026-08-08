@@ -157,6 +157,10 @@ class ResearchConfig(BaseModel):
 
 # Global configuration instance
 config = ResearchConfig()
+print("=" * 50)
+print("MODEL:", config.model_name)
+print("API KEY:", config.google_api_key[:10] + "..." if config.google_api_key else "EMPTY")
+print("=" * 50)
 
 # Log configuration for debugging
 import logging

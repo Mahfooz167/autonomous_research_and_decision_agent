@@ -9,7 +9,7 @@ import uuid
 import sqlite3
 from typing import Optional, Dict, Any
 from pathlib import Path
-from contextlib import contextmanager
+from contextlib import contextmanager   
 
 from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.memory import MemorySaver
@@ -18,6 +18,10 @@ from langgraph.checkpoint.sqlite import SqliteSaver
 from src.state import ResearchState
 from src.agents import ResearchPlanner, ResearchSearcher, ResearchSynthesizer, ReportWriter
 from src.utils.cache import ResearchCache
+from src.evidence_agent import EvidenceComparisonAgent
+from src.conflict_agent import ConflictDetectionAgent
+from src.confidence_engine import ConfidenceEngine
+from src.audit_trail import AuditTrail
 from src.config import config
 from src.exceptions import DeepResearchError
 import logging
@@ -70,31 +74,34 @@ def create_research_graph(checkpointer=None):
     Returns:
         Compiled LangGraph workflow
     """
-    
     planner = ResearchPlanner()
     searcher = ResearchSearcher()
     synthesizer = ResearchSynthesizer()
     writer = ReportWriter(citation_style=config.citation_style)
-    
+    evidence_agent = EvidenceComparisonAgent()
+    conflict_agent = ConflictDetectionAgent()
+    confidence_engine = ConfidenceEngine()
+    audit_trail = AuditTrail()
+
     workflow = StateGraph(ResearchState)
-    
+
     workflow.add_node("plan", planner.plan)
     workflow.add_node("search", searcher.search)
     workflow.add_node("synthesize", synthesizer.synthesize)
     workflow.add_node("write_report", writer.write_report)
-    
+
     workflow.add_edge(START, "plan")
-    
+
     def should_continue_after_plan(state: ResearchState) -> str:
         """Validate planning output and route appropriately."""
         if state.error:
             logger.error(f"Planning failed: {state.error}")
             return END
-        
+
         if not state.plan or not state.plan.search_queries:
             logger.error("No search queries generated in plan")
             return END
-            
+
         logger.info(f"Plan validated: {len(state.plan.search_queries)} queries")
         return "search"
     

@@ -57,6 +57,37 @@ class ResearchState(BaseModel):
         default_factory=list,
         description="Key findings extracted from search results"
     )
+
+    # Evidence Analysis
+    evidence_summary: List[Dict] = Field(
+        default_factory=list,
+        description="Evidence collected from multiple sources"
+    )
+
+    evidence_comparison: List[Dict] = Field(
+        default_factory=list,
+        description="Comparison between sources"
+    )
+
+    conflicts: List[Dict] = Field(
+        default_factory=list,
+        description="Conflicting evidence detected"
+    )
+
+    confidence_score: Optional[float] = Field(
+        default=None,
+        description="Overall confidence score"
+    )
+
+    recommendation: Optional[str] = Field(
+        default=None,
+        description="Final recommendation"
+    )
+
+    audit_log: List[str] = Field(
+        default_factory=list,
+        description="Workflow execution log"
+    )
     
     # Report generation phase
     report_sections: List[ReportSection] = Field(
@@ -71,7 +102,15 @@ class ResearchState(BaseModel):
     
     # Workflow control
     current_stage: Literal[
-        "planning", "searching", "synthesizing", "reporting", "complete"
+        "planning",
+"searching",
+"comparing",
+"conflict_detection",
+"confidence_scoring",
+"synthesizing",
+"recommendation",
+"reporting",
+"complete"
     ] = Field(default="planning")
     
     error: Optional[str] = Field(default=None, description="Error message if any")

@@ -477,14 +477,46 @@ class ResearchSynthesizer:
                 await emit_synthesis_complete(len(key_findings))
                 
                 return {
-                    "key_findings": key_findings,
-                    "current_stage": "reporting",
-                    "iterations": state.iterations + 1,
-                    "llm_calls": state.llm_calls + 1,
-                    "total_input_tokens": state.total_input_tokens + input_tokens,
-                    "total_output_tokens": state.total_output_tokens + output_tokens,
-                    "llm_call_details": state.llm_call_details + [call_detail]
-                }
+    "key_findings": key_findings,
+
+    "evidence_summary": [
+        {
+            "title": r.title,
+            "url": r.url,
+            "claim": r.snippet
+        }
+        for r in state.search_results
+    ],
+
+    "confidence_score": (
+        round(
+            sum(
+                score.get("score", 0)
+                for score in state.credibility_scores
+            ) / max(len(state.credibility_scores), 1),
+            2
+        )
+        if state.credibility_scores
+        else 0
+    ),
+
+    "recommendation": (
+        "High confidence"
+        if state.credibility_scores
+        and (
+            sum(score.get("score", 0) for score in state.credibility_scores)
+            / len(state.credibility_scores)
+        ) >= 80
+        else "Needs further verification"
+    ),
+
+    "current_stage": "reporting",
+    "iterations": state.iterations + 1,
+    "llm_calls": state.llm_calls + 1,
+    "total_input_tokens": state.total_input_tokens + input_tokens,
+    "total_output_tokens": state.total_output_tokens + output_tokens,
+    "llm_call_details": state.llm_call_details + [call_detail]
+}
                 
             except Exception as e:
                 logger.warning(f"Synthesis attempt {attempt + 1} failed: {str(e)}")
