@@ -1,4 +1,4 @@
-"""Main entry point for the Deep Research Agent."""
+"""Main entry point for the Autonomous Research and Decision Agent."""
 
 import asyncio
 import sys
@@ -29,7 +29,7 @@ async def main():
     if len(sys.argv) > 1:
         topic = " ".join(sys.argv[1:])
     else:
-        print("\nDeep Research Agent")
+        print("\nAutonomous Research and Decision Agent")
         print("=" * 50)
         topic = input("\nEnter your research topic: ").strip()
     
@@ -37,7 +37,7 @@ async def main():
         logger.error("No research topic provided")
         sys.exit(1)
     
-    print(f"\n[INFO] Starting deep research on: {topic}\n")
+    print(f"\n[INFO] Starting autonomous research on: {topic}\n")
     print("This may take several minutes. Please wait...\n")
     
     try:
